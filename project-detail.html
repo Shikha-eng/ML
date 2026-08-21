@@ -310,31 +310,31 @@
   github: 'https://github.com/Shikha-eng/Drug-Drug-Interaction-System',
   demo: 'https://drug-drug-interaction-system.onrender.com/'
 },
-      'model-drift-monitoring': {
-        index: '№03',
-        number: '03',
-        category: 'PROJECT CASE STUDY // MODEL MONITORING & DEPLOYMENT',
-        title: 'Model Drift Monitoring System',
-        subtitle: 'Drift monitoring dashboard tracking population stability index (PSI) and KL divergence.',
-        overview1: 'Models degrade silently once deployed. Feature distributions shift from training sets due to changes in consumer actions, seasons, or external systems. Without continuous measurement, organizations make bad decisions on stale predictions.',
-        overview2: 'This production MLOps system sets up automated monitoring pipelines. By capturing incoming prediction requests and feeding metrics into Prometheus, we output feature shift stats like PSI and Kullback-Leibler divergence. A comprehensive Grafana dashboard visualizes these fluctuations.',
-        pipeline: `[PRODUCTION TRAFFIC] ──► [BATCH EXTRACTION] ──► [PSI/KL COMPUTATION]
-                                                            │
-[GRAFANA DASHBOARD] ◄── [PROMETHEUS ENGINE] ◄── [EVIDENTLY METRICS]`,
-        challenges: [
-          { title: 'High-Throughput Parsing', desc: 'Calculating statistics on raw stream data is resource-intensive. Implemented a micro-batch architecture that computes distributions every hour, avoiding database bottlenecks.' },
-          { title: 'Alert Fatigue', desc: 'Slight fluctuations cause false alerts. Configured threshold limits using historical standard deviations, only firing Slack alerts when deviation spans 3 consecutive intervals.' }
-        ],
-        stats: [
-          { label: 'DRIFT METRICS', value: '12 core features tracked' },
-          { label: 'INGESTION LATENCY', value: '<50ms pipeline delay' },
-          { label: 'ALERTS', value: 'Webhook-based Slack system' },
-          { label: 'CRON SCHEDULE', value: 'Automated hourly batches' }
-        ],
-        stack: ['Python', 'Evidently AI', 'Prometheus', 'Grafana', 'PostgreSQL', 'Docker'],
-        github: 'https://github.com/Shikha-eng',
-        demo: 'https://www.linkedin.com/in/shikha-y-2618602b5/'
-      },
+      'skin-lesion-fairness-audit': {
+  index: '№04',
+  number: '04',
+  category: 'PROJECT CASE STUDY // FAIRNESS AUDIT & BIAS DETECTION',
+  title: 'Skin Lesion Fairness Audit',
+  subtitle: 'Bias audit of a skin cancer classifier tracking malignant recall disparities across Fitzpatrick skin tones.',
+  overview1: 'Dermatology AI models are trained on datasets that skew heavily light-skinned. Deployed without auditing, they risk underperforming on darker-skinned patients — worsening a diagnostic gap that already exists in clinical practice for conditions like melanoma.',
+  overview2: 'This project builds a 3-class lesion classifier and subjects it to a full fairness audit: bootstrap confidence intervals, permutation significance testing, and three mitigation strategies (reweighting, supplementary data, literature-based Mixup augmentation). Rather than stopping at a bias score, the audit traces the disparity to its mechanistic root cause using disease-subtype analysis and Grad-CAM.',
+  pipeline: `[FITZPATRICK17K + DDI] ──► [STRATIFIED SPLIT] ──► [EFFICIENTNET-B0 TRAINING]
+                                                          │
+[SUBTYPE / GRAD-CAM ANALYSIS] ◄── [FAIRNESS AUDIT] ◄── [BOOTSTRAP + PERMUTATION TESTS]`,
+  challenges: [
+    { title: 'Confounded Preprocessing', desc: 'An initial data source had been background-removed via inconsistent segmentation, with artifact severity varying by skin tone — a hidden confound that would have invalidated any fairness result. Caught via pixel-level artifact quantification before training began, and resolved by switching to a raw, unprocessed image source.' },
+    { title: 'Reproducibility Under Small Subgroups', desc: 'Early mitigation comparisons flipped direction across reruns of identical code. Root-caused to an unseeded training pipeline colliding with a Kaggle session restart. Fixed by seeding every RNG (Python, NumPy, PyTorch, CUDA, DataLoader workers) and verifying bit-for-bit reproducibility across independent runs.' }
+  ],
+  stats: [
+    { label: 'RECALL GAP', value: '15.9pp at baseline' },
+    { label: 'ROOT CAUSE', value: 'Kaposi sarcoma, 5x skew' },
+    { label: 'MITIGATIONS TESTED', value: '3, seed-locked' },
+    { label: 'VALIDATION', value: 'Bootstrap + permutation' }
+  ],
+  stack: ['Python', 'PyTorch', 'torchvision', 'EfficientNet-B0', 'Grad-CAM', 'scikit-learn', 'OpenCV', 'Pandas'],
+  github: 'https://github.com/Shikha-eng',
+  demo: 'https://www.linkedin.com/in/shikha-y-2618602b5/'
+},
       'ehr-ner-pipeline': {
         index: '№04',
         number: '04',
