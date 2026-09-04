@@ -198,59 +198,58 @@
           </div>
         </div>
       </div>
-
-      <!-- PROJECT 4 CARD (№04) -->
-      <!-- EDIT: Project 4 Card details -->
+<!-- PROJECT 5 CARD (№05) -->
+      <!-- EDIT: Project 5 Card details -->
       <div class="project-card border-2 border-[#0A0A0A] bg-white p-8 md:p-10 flex flex-col md:flex-row gap-8 justify-between items-stretch">
         <!-- Left Side: Index -->
         <div class="flex items-start justify-between md:w-[10%] select-none">
-          <span class="project-index font-display text-[64px] leading-none text-[#0A0A0A]">№04</span>
+          <span class="project-index font-display text-[64px] leading-none text-[#0A0A0A]">№05</span>
         </div>
         
         <!-- Center Side: Project Info -->
         <div class="flex-1 flex flex-col justify-between gap-6 md:w-[55%]">
           <div>
-            <!-- EDIT: Project 4 Title -->
-            <h3 class="project-title font-display text-[32px] leading-none text-[#0A0A0A] mb-2 uppercase">EHR Named Entity Recognition Pipeline</h3>
-            <!-- EDIT: Project 4 Description -->
-            <p class="project-desc font-body text-[13px] text-[#555] mb-4">Clinical NLP pipeline extracting medical entities (drugs, dosages, conditions) from unstructured clinical text notes.</p>
+            <!-- EDIT: Project 5 Title -->
+            <h3 class="project-title font-display text-[32px] leading-none text-[#0A0A0A] mb-2 uppercase">Urban Flood Early-Warning System</h3>
+            <!-- EDIT: Project 5 Description -->
+            <p class="project-desc font-body text-[13px] text-[#555] mb-4">Cross-city flood prediction pipeline using satellite, rainfall, and soil-moisture data — tested zero-shot on a city never seen during training to evaluate real domain generalization.</p>
             
             <!-- Stack Tags -->
-            <!-- EDIT: Project 4 Stack -->
+            <!-- EDIT: Project 5 Stack -->
             <div class="flex flex-wrap gap-2 mb-2 select-none">
               <span class="stack-tag border-[1.5px] border-[#0A0A0A] px-2 py-1 font-body text-[11px] font-medium text-[#0A0A0A]">Python</span>
               <span class="stack-tag border-[1.5px] border-[#0A0A0A] px-2 py-1 font-body text-[11px] font-medium text-[#0A0A0A]">PyTorch</span>
-              <span class="stack-tag border-[1.5px] border-[#0A0A0A] px-2 py-1 font-body text-[11px] font-medium text-[#0A0A0A]">Transformers</span>
-              <span class="stack-tag border-[1.5px] border-[#0A0A0A] px-2 py-1 font-body text-[11px] font-medium text-[#0A0A0A]">RoBERTa</span>
-              <span class="stack-tag border-[1.5px] border-[#0A0A0A] px-2 py-1 font-body text-[11px] font-medium text-[#0A0A0A]">FastAPI</span>
+              <span class="stack-tag border-[1.5px] border-[#0A0A0A] px-2 py-1 font-body text-[11px] font-medium text-[#0A0A0A]">XGBoost</span>
+              <span class="stack-tag border-[1.5px] border-[#0A0A0A] px-2 py-1 font-body text-[11px] font-medium text-[#0A0A0A]">Google Earth Engine</span>
+              <span class="stack-tag border-[1.5px] border-[#0A0A0A] px-2 py-1 font-body text-[11px] font-medium text-[#0A0A0A]">CORAL / GroupDRO</span>
             </div>
           </div>
           
           <!-- Inline Links -->
-          <!-- EDIT: Project 4 Links -->
+          <!-- EDIT: Project 5 Links -->
           <div class="flex gap-6 font-body text-xs font-bold tracking-wider">
             <a href="https://github.com/Shikha-eng" target="_blank" class="project-link border-b-2 border-[#0A0A0A] py-1 transition-none">GITHUB ↗</a>
-            <a href="project-detail.html#ehr-ner-pipeline" class="project-link border-b-2 border-[#0A0A0A] py-1 transition-none">READ MORE →</a>
+            <a href="project-detail.html#flood-early-warning" class="project-link border-b-2 border-[#0A0A0A] py-1 transition-none">READ MORE →</a>
           </div>
         </div>
         
         <!-- Right Side: Stats Column -->
-        <!-- EDIT: Project 4 Stats -->
+        <!-- EDIT: Project 5 Stats -->
         <div class="stats-col flex flex-col justify-between border-t md:border-t-0 md:border-l border-[#0A0A0A] pt-6 md:pt-0 md:pl-10 md:w-[30%] min-w-[200px]">
           <!-- Stat 1 -->
           <div class="flex flex-col mb-4 pb-4 border-b border-[#E0E0E0] last:border-b-0 last:pb-0 last:mb-0 stat-divider">
-            <span class="font-body text-[10px] font-bold text-[#555] tracking-widest uppercase label-text">F1 SCORE</span>
-            <span class="font-body text-[14px] font-bold text-[#0A0A0A] value-text">91.2% entity</span>
+            <span class="font-body text-[10px] font-bold text-[#555] tracking-widest uppercase label-text">ZERO-SHOT AUROC</span>
+            <span class="font-body text-[14px] font-bold text-[#0A0A0A] value-text">0.778, unseen city</span>
           </div>
           <!-- Stat 2 -->
           <div class="flex flex-col mb-4 pb-4 border-b border-[#E0E0E0] last:border-b-0 last:pb-0 last:mb-0 stat-divider">
-            <span class="font-body text-[10px] font-bold text-[#555] tracking-widest uppercase label-text">MODEL SIZE</span>
-            <span class="font-body text-[14px] font-bold text-[#0A0A0A] value-text">Distilled RoBERTa</span>
+            <span class="font-body text-[10px] font-bold text-[#555] tracking-widest uppercase label-text">RECALL LIFT</span>
+            <span class="font-body text-[14px] font-bold text-[#0A0A0A] value-text">16% → 41%</span>
           </div>
           <!-- Stat 3 -->
           <div class="flex flex-col last:border-b-0 last:pb-0 last:mb-0 stat-divider">
-            <span class="font-body text-[10px] font-bold text-[#555] tracking-widest uppercase label-text">INFERENCE</span>
-            <span class="font-body text-[14px] font-bold text-[#0A0A0A] value-text">GPU optimized</span>
+            <span class="font-body text-[10px] font-bold text-[#555] tracking-widest uppercase label-text">CITIES</span>
+            <span class="font-body text-[14px] font-bold text-[#0A0A0A] value-text">4, cross-domain test</span>
           </div>
         </div>
       </div>
