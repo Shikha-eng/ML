@@ -335,30 +335,30 @@
   github: 'https://github.com/Shikha-eng/Skin-Lesion-Fairness-Audit--Bias-Detection-in-Medical-AI',
   demo: 'https://github.com/Shikha-eng/Skin-Lesion-Fairness-Audit--Bias-Detection-in-Medical-AI/blob/main/README.md'
 },
-      'ehr-ner-pipeline': {
-        index: '№04',
-        number: '04',
-        category: 'PROJECT CASE STUDY // CLINICAL NATURAL LANGUAGE PROCESSING',
-        title: 'EHR Named Entity Recognition Pipeline',
-        subtitle: 'Clinical NLP pipeline extracting medical entities from clinical notes.',
-        overview1: 'Approximately 80% of patient medical data is trapped inside unstructured text records like clinical notes and intake logs. Manually reading these records is impossible at scale, hiding valuable medical correlations and statistics.',
-        overview2: 'This clinical pipeline uses a custom fine-tuned transformer model (RoBERTa) to parse doctors\' clinical reports. The model extracts medical entities including drug names, precise dosages, symptoms, and existing conditions. The results are output as structured JSON variables.',
-        pipeline: `[UNSTRUCTURED CLINICAL TEXT] ──► [TOKENIZATION] ──► [ROBERTA-ClinicalNER]
-                                                                  │
-[EHR DB INGESTION] ◄── [FASTAPI JSON OUTPUT] ◄── [ENTITY MAPPING]`,
+    'flood-early-warning': {
+        index: '№05',
+        number: '05',
+        category: 'PROJECT CASE STUDY // GEOSPATIAL DOMAIN GENERALIZATION',
+        title: 'Urban Flood Early-Warning System',
+        subtitle: 'Cross-city flood prediction pipeline, tested zero-shot on a city never seen during training.',
+        overview1: 'Most flood-prediction projects report in-domain performance — train and test on the same city. The more deployment-relevant question is whether a model trained on some cities actually generalizes to a city it has never seen, since real early-warning systems need to work in places with sparse historical data.',
+        overview2: 'This pipeline trains a CNN+GRU model on Mumbai, Chennai, and Ahmedabad using satellite imagery, rainfall (GPM IMERG), and soil moisture (SMAP) pulled via Google Earth Engine, then tests zero-shot on Guwahati — chosen deliberately because its Brahmaputra-driven flooding is mechanistically different from the other three cities\' local monsoon flooding. Domain-generalization techniques (CORAL, GroupDRO) were evaluated against a plain pooled baseline using rigorous multi-seed testing rather than single-run comparisons.',
+        pipeline: `[SATELLITE + RAINFALL + SOIL MOISTURE] ──► [CNN SPATIAL ENCODER]
+                                                          │
+                                                          ▼
+[IFI FLOOD LABELS] ──► [TIME-BASED SPLIT] ──► [GRU TEMPORAL ENCODER] ──► [FUSION + CORAL/GroupDRO] ──► [ZERO-SHOT EVAL]`,
         challenges: [
-          { title: 'Medical Vocabulary Complexity', desc: 'Clinical notes use abbreviations, typos, and dense jargon. Solved by fine-tuning on domain-specific MIMIC-III and clinical vocabularies.' },
-          { title: 'Real-time Extraction Speeds', desc: 'Transformer models are slow. Compressed the model weight profile through distillation and set up TensorRT execution to run inferences on GPUs under 35ms.' }
+          { title: 'Domain-Shift Failure, Root-Caused Not Patched', desc: 'The model showed near-zero early-warning lead time on Guwahati despite solid AUROC. Traced the cause to Guwahati\'s Brahmaputra flooding being driven by rainfall hundreds of km upstream, not local rain — a mismatch no amount of retraining could fix. Added an upstream-catchment rainfall feature across all 4 cities, nearly tripling recall (16% → 41%) at matched precision.' },
+          { title: 'A Silent Statistics Bug in CORAL', desc: 'Initial CORAL results looked promising on a single run, but reversed direction entirely under proper multi-seed testing. Diagnosed the cause as a rank-deficient covariance estimate (batch size smaller than feature dimensionality), fixed it, then re-ran the full multi-seed comparison — reporting a statistically honest negative result rather than an unverified win.' }
         ],
         stats: [
-          { label: 'F1 ENTITY SCORE', value: '91.2% clinical metric' },
-          { label: 'MODEL SIZE', value: 'Distilled weight profile' },
-          { label: 'INFERENCE SPEED', value: '<35ms per record on GPU' },
-          { label: 'ENTITIES DETECTED', value: 'Medications, Dosages, Symptoms' }
+          { label: 'ZERO-SHOT AUROC', value: '0.778, unseen city' },
+          { label: 'BASELINE AUROC', value: '0.857 XGBoost, pooled' },
+          { label: 'RECALL LIFT', value: '16% → 41% at matched precision' },
+          { label: 'VALIDATION', value: '3-seed statistical testing' }
         ],
-        stack: ['Python', 'PyTorch', 'Transformers', 'RoBERTa', 'FastAPI', 'Hugging Face'],
-        github: 'https://github.com/Shikha-eng',
-        demo: 'https://www.linkedin.com/in/shikha-y-2618602b5/'
+        stack: ['Python', 'PyTorch', 'XGBoost', 'Google Earth Engine', 'Rasterio', 'Pandas'],
+        github: 'https://github.com/Shikha-eng/Flood-Risk-Generalization-System',
       },
       'edge-object-detection': {
         index: '№05',
